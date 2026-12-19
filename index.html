@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="NPX-CARROM POOL WEBSHOP — premium Carrom Pool collections.">
+  <title>NPX- CARROM POOL WEBSHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="NPX Carrom Pool home">
+        <span class="brand-mark">NPX</span>
+        <span class="brand-name">CARROM POOL <small>WEBSHOP</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Shop categories">
+        <a href="#specialOffers">Special Offers</a><a href="#featured">Featured</a><a href="#striker">Striker</a><a href="#pucks">Pucks</a>
+        <a href="#cosmetics">Cosmetics</a><a href="#gems">Gems</a><a href="#coins">Coins</a>
+      </nav>
+      <div class="header-actions">
+        <button class="utility-trigger" id="wishlistButton" type="button" aria-label="Open wishlist">♡ <span>Wishlist</span> <b id="wishlistCount">0</b></button>
+        <button class="utility-trigger support-trigger" id="supportButton" type="button">Help</button>
+        <button class="cart-trigger" id="cartButton" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span> Cart <b id="cartCount">0</b>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> THE ULTIMATE CARROM EXPERIENCE</span>
+          <p class="hero-kicker">WELCOME TO</p>
+          <h1>NPX- <span>CARROM POOL</span><br>WEBSHOP</h1>
+          <p class="hero-description">Discover exclusive collections, powerful strikers, premium cosmetics and amazing rewards.</p>
+          <a class="primary-link" href="#featured">EXPLORE COLLECTION <span>↗</span></a>
+          <div class="hero-highlights">
+            <div><strong>06</strong><span>Categories</span></div>
+            <div><strong>50+</strong><span>Game items</span></div>
+            <div><strong>NPX</strong><span>Gaming store</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Carrom game themed illustration">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="hero-board"><div class="board-inner"><div class="board-center">✦</div><span class="coin coin-a"></span><span class="coin coin-b"></span><span class="coin coin-c"></span><span class="coin coin-d"></span></div></div>
+          <div class="hero-art-tag"><span>✦</span> PLAY · SHOP · WIN</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-strip" aria-label="Shop categories">
+      <div class="container category-scroll">
+        <a href="#featured"><span>✦</span> FEATURED</a><a href="#striker"><span>◉</span> STRIKER</a>
+        <a href="#pucks"><span>●</span> PUCKS</a><a href="#cosmetics"><span>✧</span> COSMETICS</a>
+        <a href="#gems"><span>◆</span> GEMS</a><a href="#coins"><span>◈</span> COINS</a>
+      </div>
+    </section>
+
+    <section class="discovery-section" aria-label="Search products">
+      <div class="container discovery-inner">
+        <div><span class="section-label">FIND YOUR FAVOURITE</span><h2>Search the <em>Collection</em></h2></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Search items, strikers, pucks..." autocomplete="off"><button id="clearSearch" type="button" aria-label="Clear search">×</button></label>
+        <p id="searchStatus" class="search-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="offers-section" id="specialOffers">
+      <div class="container offers-inner"><div><span class="section-label">NPX PICKS</span><h2>Special <em>Offers</em></h2><p>Explore our hand-picked featured bundles and rewards.</p></div><a class="primary-link" href="#featured">VIEW PICKS <span>↗</span></a></div>
+      <div class="container"><div class="product-grid" id="offerProducts"></div></div>
+    </section>
+
+    <section class="shop-section" id="wishlistSection" hidden>
+      <div class="container"><div class="section-heading"><div><span class="section-label">SAVED FOR LATER</span><h2>Your <em>Wishlist</em></h2><p>Your favourite items in one place.</p></div></div><div class="product-grid" id="wishlistProducts"></div></div>
+    </section>
+
+    <section class="shop-section" id="featured">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">EXCLUSIVE COLLECTION</span><h2>Featured <em>Items</em></h2><p>Special bundles and rewards selected for you.</p></div><span class="section-count">06 PRODUCTS</span></div>
+        <div class="product-grid" id="featuredProducts"></div>
+      </div>
+    </section>
+    <section class="shop-section section-alt" id="striker">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">PRECISION &amp; POWER</span><h2>Premium <em>Strikers</em></h2><p>Choose your favourite striker collection.</p></div><span class="section-count">20 PRODUCTS</span></div>
+        <div class="product-grid" id="strikerProducts"></div>
+      </div>
+    </section>
+    <section class="shop-section" id="pucks">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">COLLECT YOUR FAVOURITES</span><h2>Premium <em>Pucks</em></h2><p>Explore the puck collection.</p></div><span class="section-count">15 PRODUCTS</span></div>
+        <div class="product-grid" id="puckProducts"></div>
+      </div>
+    </section>
+    <section class="shop-section section-alt" id="cosmetics">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">PERSONALIZE YOUR GAME</span><h2>Game <em>Cosmetics</em></h2><p>Emojis, trails and other cosmetic items.</p></div></div>
+        <div class="product-grid" id="cosmeticProducts"></div>
+      </div>
+    </section>
+    <section class="shop-section" id="gems">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">PREMIUM CURRENCY</span><h2>Exclusive <em>Gems</em></h2><p>Choose a gems pack for your collection.</p></div><span class="section-count">06 PACKS</span></div>
+        <div class="product-grid" id="gemProducts"></div>
+      </div>
+    </section>
+    <section class="shop-section section-alt" id="coins">
+      <div class="container">
+        <div class="section-heading"><div><span class="section-label">IN-GAME CURRENCY</span><h2>Premium <em>Coins</em></h2><p>Choose your preferred coin pack.</p></div><span class="section-count">06 PACKS</span></div>
+        <div class="product-grid" id="coinProducts"></div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div class="container closing-inner"><div><span class="section-label">LEVEL UP YOUR GAME</span><h2>BOOST YOUR SKILL.<br><em>BE THE BEST.</em></h2><p>Boost your skill to be the best Carrom Pool Player!</p></div><a class="primary-link" href="#featured">SHOP COLLECTION <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><span class="section-label">YOUR SELECTION</span><h2>Shopping Cart</h2></div><button id="closeCart" class="icon-button" type="button" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-state">Your cart is currently empty.</p></div>
+    <div class="drawer-footer"><div class="total-line"><span>Total Price</span><strong id="cartTotal">₹0</strong></div><button class="checkout-button" id="checkoutButton" type="button">PROCEED TO CHECKOUT <span>→</span></button><p class="secure-note">Demo checkout · No payment is collected</p></div>
+  </aside>
+
+  <section class="checkout-section" id="checkoutSection" hidden>
+    <div class="container">
+      <button class="back-button" id="closeCheckout" type="button">← BACK TO SHOP</button>
+      <div class="section-heading checkout-title"><div><span class="section-label">ORDER REVIEW</span><h2>Complete Your <em>Order</em></h2><p>Review your order details before proceeding.</p></div></div>
+      <div class="checkout-grid">
+        <form class="checkout-panel" id="orderForm">
+          <h3>Customer Information</h3>
+          <label for="customerName">Full Name</label><input id="customerName" name="name" autocomplete="name" required placeholder="Enter your name">
+          <label for="customerEmail">Email Address</label><input id="customerEmail" name="email" type="email" autocomplete="email" required placeholder="Enter your email">
+          <label for="customerPhone">Phone Number</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="Enter phone number">
+          <button class="checkout-button" type="submit">REVIEW ORDER <span>→</span></button>
+          <p class="secure-note">This demo form does not submit personal information to a server.</p>
+        </form>
+        <div class="checkout-panel"><h3>Order Summary</h3><div id="checkoutItems"></div><div class="total-line"><span>Total Amount</span><strong id="checkoutTotal">₹0</strong></div><div class="payment-note"><b>Payment Method</b><p>UPI / FamApp QR payment integration can be connected after a verified payment provider and secure server-side confirmation are configured.</p><span id="paymentStatus" role="status">Payment integration is not active.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="support-panel" id="supportPanel" hidden aria-labelledby="supportTitle">
+    <div class="support-card"><button class="icon-button support-close" id="closeSupport" type="button" aria-label="Close support">×</button><span class="section-label">NPX CUSTOMER CARE</span><h2 id="supportTitle">How can we <em>help?</em></h2><p>Need help using the demo shop? Check these quick answers.</p>
+      <details><summary>How do I add an item?</summary><p>Choose an item and tap ADD TO CART. Your cart will open automatically.</p></details>
+      <details><summary>How does Wishlist work?</summary><p>Tap the heart on any product card to save or remove it from your wishlist.</p></details>
+      <details><summary>Can I pay on this website?</summary><p>No. This is currently a demo storefront. It does not collect payments or send orders.</p></details>
+      <p class="support-note">A direct support contact link can be added when you provide the official contact destination.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">NPX</span><span class="brand-name">CARROM POOL <small>WEBSHOP</small></span></a><p>Your destination for premium Carrom Pool gaming collections.</p></div>
+        <div class="footer-column"><h3>Explore</h3><a href="#specialOffers">Special Offers</a><a href="#featured">Featured</a><a href="#striker">Striker</a><a href="#pucks">Pucks</a><a href="#cosmetics">Cosmetics</a><a href="#coins">Coins</a><a href="#gems">Gems</a></div>
+        <div class="footer-column"><h3>Information</h3><a href="#terms">Terms and Conditions</a><a href="#privacy">Privacy Policy</a><a href="#privacy-settings">Privacy Settings</a></div>
+        <div class="footer-column"><h3>Follow Us</h3><a href="#" aria-label="Facebook link">Facebook</a><a href="#" aria-label="Instagram link">Instagram</a><a href="#" aria-label="App Store link">App Store</a><a href="#" aria-label="Google Play link">Google Play</a></div>
+      </div>
+      <div class="footer-message"><h3>Check the game each week for new content and awesome items!</h3><p>Boost your skill to be the best Carrom Pool Player!</p></div>
+      <div class="footer-bottom"><span>© 2026 NPX- CARROM POOL WEBSHOP</span><strong>PLAY GAMES @ NPX- WEBSITE</strong></div>
+    </div>
+  </footer>
+  <div class="toast" id="shopToast" role="status" aria-live="polite"></div>
+</body>
+</html>
