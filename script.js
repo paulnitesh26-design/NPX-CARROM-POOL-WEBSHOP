@@ -19,7 +19,7 @@
     {id:"collectors-bundle",name:"Collectors Bundle",category:"Featured",price:219,image:"",detail:"Collector rewards"},
     {id:"grand-master-chest",name:"Grand Master Chest",category:"Featured",price:219,image:"",detail:"Grand master rewards"},
     {id:"domination-bundle",name:"Domination Bundle",category:"Featured",price:179,image:"",detail:"Sticker + trail + emoji"},
-    ...Array.from({length:20},(_,i)=>({id:`striker-${i+1}`,name:`Striker ${String(i+1).padStart(2,"0")}`,category:"Striker",price:179,image:"",detail:"Striker pieces: add amount"})),
+    ...Array.from({length:20},(_,i)=>({id:`striker-${i+1}`,name:`Striker ${String(i+1).padStart(2,"0")}`,category:"Striker",price:179,image:"",detail:"Striker collection"})),
     ...Array.from({length:15},(_,i)=>({id:`puck-${i+1}`,name:`Puck ${String(i+1).padStart(2,"0")}`,category:"Pucks",price:72,image:"",detail:"Puck collection"})),
     ...Array.from({length:6},(_,i)=>({id:`cosmetic-${i+1}`,name:i===0?"Emoji 01":i===1?"Trail 01":`Cosmetic ${String(i+1).padStart(2,"0")}`,category:"Cosmetics",price:i===0?19:i===1?108:null,image:"",detail:"Emoji / trail / sticker"})),
     ...[
@@ -40,6 +40,7 @@
   };
   const STORAGE_KEY = "npx-carrom-shop-cart-v2";
   const WISHLIST_KEY = "npx-carrom-shop-wishlist-v1";
+  let quickItem = null;
   let cart = loadCart();
   let wishlist = loadWishlist();
   let searchQuery = "";
@@ -76,13 +77,14 @@
   function card(product) {
     const price = Number.isFinite(product.price) ? money(product.price) : "Price to be set";
     const detail = product.amount || product.detail || "";
-    return `<article class="product-card">
+    const available = Number.isFinite(product.price) && product.price > 0;
+    return `<article class="product-card" data-sku="${product.id}">
       <div class="product-media">${productImage(product)}<span class="product-tag">${escapeHTML(product.category)}</span></div>
       <button class="wishlist-toggle ${wishlist.includes(product.id)?"is-saved":""}" type="button" data-wishlist="${escapeHTML(product.id)}" aria-label="${wishlist.includes(product.id)?"Remove from":"Add to"} wishlist" aria-pressed="${wishlist.includes(product.id)}">${wishlist.includes(product.id)?"♥":"♡"}</button>
       <div class="product-info"><span class="product-category">${escapeHTML(product.category)}</span>
-      <h3>${escapeHTML(product.name)}</h3><p class="product-detail">${escapeHTML(detail)}</p>
+      <h3><button class="sku-title" type="button" data-details="${product.id}" aria-haspopup="dialog">${escapeHTML(product.name)}</button></h3><p class="product-detail">${escapeHTML(detail)}</p>
       <div class="product-footer"><strong class="product-price">${price}</strong>
-      <button class="add-to-cart-btn" type="button" data-add="${escapeHTML(product.id)}">ADD TO CART</button></div></div></article>`;
+      <div class="sku-actions">${available ? `<button type="button" data-buy="${product.id}">Buy now</button><button class="add-to-cart-btn" type="button" data-add="${product.id}" aria-label="Add to cart" title="Add to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 12h11l3-8h-4M10 6h6M13 3v6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button>` : `<button type="button" data-details="${product.id}">View details</button>`}</div></div></div></article>`;
   }
   function renderProducts() {
     for (const [category,selector] of Object.entries(TARGETS)) {
@@ -93,7 +95,7 @@
   }
   function renderOffers() {
     const target = $("#offerProducts");
-    if (target) target.innerHTML = PRODUCTS.filter(p => p.category === "Featured").map(card).join("");
+    if (target) target.innerHTML = '<div class="offer-ticket"><strong>NPX10</strong><span>10% OFF</span><button type="button" id="copyCoupon">Copy code</button></div>';
   }
   function renderWishlist() {
     const target = $("#wishlistProducts");
@@ -117,9 +119,13 @@
     document.querySelectorAll(".product-grid").forEach(grid => {
       if (grid.id === "wishlistProducts") return;
       grid.querySelectorAll(".product-card").forEach(item => {
-        const visible = !query || item.textContent.toLowerCase().includes(query);
+        const visible = !query || (item.textContent+" "+item.dataset.sku+" "+getProduct(item.dataset.sku).category).toLowerCase().includes(query);
         item.hidden = !visible; if (visible) matches++;
       });
+      if(grid.id!=="offerProducts"){
+        const section=grid.closest("section");
+        if(section) section.hidden=!!query&&!grid.querySelector(".product-card:not([hidden])");
+      }
     });
     const status = $("#searchStatus");
     if (status) status.textContent = query ? `${matches} matching product card${matches===1?"":"s"} shown. Clear search to see everything.` : "Search across all collections.";
@@ -139,23 +145,27 @@
   function renderCart() {
     const {items,count,total} = totals();
     $("#cartCount").textContent = String(count);
-    $("#cartTotal").textContent = money(total);
+    $("#cartTotal").textContent = items.some(i=>!(i.price>0))?"—":money(total);
     $("#cartItems").innerHTML = items.length ? items.map(item => `
       <div class="cart-item"><div class="cart-item-info"><strong>${escapeHTML(item.name)}</strong>
-      <small>${money(item.price)} each</small><div class="quantity-controls">
+      <small>${item.price>0 ? money(item.price)+" each":"Price to be set"}</small><div class="quantity-controls">
       <button type="button" data-quantity="${item.id}" data-change="-1" aria-label="Decrease quantity">−</button>
       <span>${item.quantity}</span><button type="button" data-quantity="${item.id}" data-change="1" aria-label="Increase quantity">+</button></div></div>
       <button class="remove-item" type="button" data-remove="${item.id}">Remove</button></div>`).join("")
       : '<p class="empty-state">Your cart is currently empty.</p>';
-    $("#checkoutButton").disabled = items.length === 0;
+    $("#checkoutButton").disabled = items.length === 0 || items.some(i=>!(i.price>0));
+    $(".drawer-footer .secure-note").textContent=items.some(i=>!(i.price>0))?"Remove items without a price.":"Demo checkout · No payment is collected";
     renderCheckoutSummary();
   }
   function renderCheckoutSummary() {
-    const {items,total} = totals();
+    const {items,total} = quickItem ? {items:[quickItem],total:quickItem.price*quickItem.quantity} : totals();
     const summary = $("#checkoutItems");
+    const quick=!!quickItem;
+    if($("#editCart")) $("#editCart").textContent=quick?"Change quantity":"Edit cart";
+    $("#checkoutSection").classList.toggle("quick-buy",quick);
     if (!summary) return;
     summary.innerHTML = items.length ? items.map(item =>
-      `<p class="checkout-item"><span>${escapeHTML(item.name)} × ${item.quantity}</span><strong>${money(item.price*item.quantity)}</strong></p>`
+      `<p class="checkout-item"><span>${escapeHTML(item.name)} × ${item.quantity}</span><strong>${item.price>0?money(item.price*item.quantity):"—"}</strong></p>`
     ).join("") : "Your selected products will appear here.";
     $("#checkoutTotal").textContent = money(total);
   }
@@ -176,7 +186,7 @@
   }
   function addToCart(id) {
     const product = getProduct(id);
-    if (!product) return;
+    if (!product || !(product.price>0)) return;
     const existing = cart.find(item=>item.id===id);
     if (existing) existing.quantity += 1;
     else cart.push({id,quantity:1});
@@ -195,7 +205,7 @@
     saveCart(); renderCart();
   }
   function openCheckout() {
-    if (!cart.length) return toast("Your cart is empty.");
+    if (!cart.length && !quickItem) return toast("Your cart is empty.");
     closeCart();
     const section = $("#checkoutSection");
     section.hidden = false;
@@ -203,7 +213,9 @@
     section.scrollIntoView({behavior:"smooth",block:"start"});
   }
   function closeCheckout() {
+    quickItem=null;
     $("#checkoutSection").hidden = true;
+    renderCheckoutSummary();
     $("#home").scrollIntoView({behavior:"smooth",block:"start"});
   }
   function setupEvents() {
@@ -225,7 +237,7 @@
     $("#clearSearch").addEventListener("click",()=>{ $("#productSearch").value=""; searchQuery=""; applySearch(); $("#productSearch").focus(); });
     $("#closeCart").addEventListener("click",closeCart);
     $("#cartOverlay").addEventListener("click",closeCart);
-    $("#checkoutButton").addEventListener("click",openCheckout);
+    $("#checkoutButton").addEventListener("click",()=>{quickItem=null;openCheckout()});
     $("#closeCheckout").addEventListener("click",closeCheckout);
     $("#menuToggle").addEventListener("click",()=>{
       const open = $("#mainNav").classList.toggle("is-open");
@@ -244,7 +256,26 @@
       toast("Order details reviewed. No payment has been made.");
     });
   }
-  function init() { renderProducts(); renderCart(); setupEvents(); }
+  function init() {
+    renderProducts(); renderCart(); setupEvents();
+    window.npxStore = {
+      products: PRODUCTS.map(p=>({...p})),
+      quick:()=>quickItem ? {...quickItem} : null,
+      buy(id,quantity=1){
+        const product=getProduct(id);
+        if(!product || !(product.price>0) || !Number.isInteger(quantity) || quantity<1 || quantity>99)return;
+        quickItem={...product,quantity};
+        openCheckout();
+      },
+      add(id,quantity=1){
+        if(!(getProduct(id)?.price>0) || !Number.isInteger(quantity) || quantity<1 || quantity>99)return;
+        const row=cart.find(x=>x.id===id);
+        if(row)row.quantity+=quantity;else cart.push({id,quantity});
+        saveCart();renderCart();openCart();
+      },
+      toggleWishlist, saved:id=>wishlist.includes(id), toast
+    };
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
