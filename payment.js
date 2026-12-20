@@ -4,12 +4,13 @@ try { order=JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch {}
 if(order?.rows?.length && Array.isArray(order.rows)){
  document.querySelector('.product p').textContent=order.rows.map(row=>row.join('  ·  ')).join('\n');
  document.querySelector('#productPrice').textContent=order.total;
+ if(order.rows.length===1){const [name,price]=order.rows[0];document.querySelector('#productName').textContent=String(name).replace(/ × [0-9]+$/, '');document.querySelector('.product p').textContent='Quantity '+ String(name).split(' × ').pop()+' · INR';}
  const form=document.querySelector('#paymentForm');
  function update(){
   delete button.dataset.done;
   document.querySelectorAll('.method').forEach(el=>el.classList.toggle('selected',el.querySelector('input').checked));
-  details.textContent=form.elements.method.value+' selected. Review your choice below.';
-  button.textContent='Review '+order.total+' →';
+  details.textContent=form.elements.method.value+' selected. Continue to preview this method. No money will be charged.';
+  button.textContent='Continue  →';
  }
  form.onchange=update;
  update();

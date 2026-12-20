@@ -7,8 +7,8 @@ function showMode(create) {
  const active = !!profile?.active;
  for (const el of document.querySelectorAll('.tabs,#accountForm,.or,.google,.switchline,#subheading')) el.hidden = active;
  $('#dashboard').hidden = !active;
- $('#heading').textContent = active ? 'My NPX Account' : create ? 'Create Your NPX Account' : 'Welcome Back';
- $('#notice').textContent = 'Demo only · One profile stored in this browser. No identity verification.';
+ $('#heading').innerHTML = active ? 'My NPX Account' : create ? 'Create Your <span>NPX</span> Account' : 'Welcome Back';
+ $('#notice').textContent = 'Demo only · One local profile · No identity verification.';
  if (active) {
    $('#welcome').textContent = 'Hi, '+profile.name + (profile.game ? ' · Game ID '+profile.game : '');
    return;
