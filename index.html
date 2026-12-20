@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b16">
   <meta name="description" content="NPX-CARROM POOL WEBSHOP — premium Carrom Pool collections.">
-  <title>NPX- CARROM POOL WEBSHOP</title>
+  <title>NPX Carrom Pool Webshop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="script.js?v=studio1" defer></script>
   <link rel="stylesheet" href="bridge.css?v=board3">
   <script defer src="bridge.js"></script>
   <style>
@@ -25,8 +25,13 @@
       .hero-art { min-height: 286px; }
     }
   </style>
+  <link rel="stylesheet" href="npx.css?v=1">
+  <script defer src="languages.js?v=1"></script>
+  <script defer src="studio.js?v=1"></script>
 </head>
 <body>
+  <div class="npx-intro" aria-hidden="true"><div><strong>NP<span>X</span></strong><small>CARROM POOL</small></div></div>
+  <script>try{if(sessionStorage.getItem('npx.intro.1')||location.hash)document.querySelector('.npx-intro').remove();sessionStorage.setItem('npx.intro.1','1')}catch{}</script>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="NPX Carrom Pool home">
@@ -37,12 +42,16 @@
         <a href="#specialOffers">Special Offers</a><a href="#featured">Featured</a><a href="#striker">Striker</a><a href="#pucks">Pucks</a>
         <a href="#cosmetics">Cosmetics</a><a href="#gems">Gems</a><a href="#coins">Coins</a>
       </nav>
+      <div class="npx-tools">
+        <label class="npx-language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2 12h20"/></svg><select id="npxLang" aria-label="Language" translate="no"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select></label>
+        <button id="npxBell" aria-label="Notifications" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M9 20q3 4 6 0"/></svg><b hidden></b></button>
+      </div>
       <div class="header-actions">
         <button class="utility-trigger" id="profileButton" type="button">Account</button>
         <button class="utility-trigger" id="wishlistButton" type="button" aria-label="Open wishlist">♡ <span>Wishlist</span> <b id="wishlistCount">0</b></button>
         <button class="utility-trigger support-trigger" id="supportButton" type="button">Help</button>
         <button class="cart-trigger" id="cartButton" type="button" aria-label="Open shopping cart">
-          <span aria-hidden="true">🛒</span> Cart <b id="cartCount">0</b>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> Cart <b id="cartCount">0</b>
         </button>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">☰</button>
       </div>
@@ -56,7 +65,7 @@
         <div class="hero-copy">
           <span class="eyebrow"><i></i> THE ULTIMATE CARROM EXPERIENCE</span>
           <p class="hero-kicker">WELCOME TO</p>
-          <h1>NPX- <span>CARROM POOL</span><br>WEBSHOP</h1>
+          <h1>NPX <span>CARROM POOL</span><br>WEBSHOP</h1>
           <p class="hero-description">Discover exclusive collections, powerful strikers, premium cosmetics and amazing rewards.</p>
           <a class="primary-link" href="#featured">EXPLORE COLLECTION <span>↗</span></a>
           <div class="hero-highlights">
@@ -90,7 +99,7 @@
     </section>
 
     <section class="offers-section" id="specialOffers">
-      <div class="container offers-inner"><div><span class="section-label">NPX PICKS</span><h2>Special <em>Offers</em></h2><p>Explore our hand-picked featured bundles and rewards.</p></div><a class="primary-link" href="#featured">VIEW PICKS <span>↗</span></a></div>
+      <div class="container offers-inner"><div><span class="section-label">NPX PICKS</span><h2>Special <em>Offers</em></h2><p>Use NPX10 for 10% off your demo checkout.</p></div><a class="primary-link" href="#featured">VIEW PICKS <span>↗</span></a></div>
       <div class="container"><div class="product-grid" id="offerProducts"></div></div>
     </section>
 
@@ -167,7 +176,7 @@
 
   <section class="support-panel" id="supportPanel" hidden aria-labelledby="supportTitle">
     <div class="support-card"><button class="icon-button support-close" id="closeSupport" type="button" aria-label="Close support">×</button><span class="section-label">NPX CUSTOMER CARE</span><h2 id="supportTitle">How can we <em>help?</em></h2><p>Need help using the demo shop? Check these quick answers.</p>
-      <details><summary>How do I add an item?</summary><p>Choose an item and tap ADD TO CART. Your cart will open automatically.</p></details>
+      <details><summary>How do I add an item?</summary><p>Choose an item and tap its cart icon. Your cart will open automatically.</p></details>
       <details><summary>How does Wishlist work?</summary><p>Tap the heart on any product card to save or remove it from your wishlist.</p></details>
       <details><summary>Can I pay on this website?</summary><p>No. This is currently a demo storefront. It does not collect payments or send orders.</p></details>
       <p class="support-note">A direct support contact link can be added when you provide the official contact destination.</p>
@@ -187,5 +196,7 @@
     </div>
   </footer>
   <div class="toast" id="shopToast" role="status" aria-live="polite"></div>
+  <button id="toTop" type="button" hidden aria-label="Back to top" title="Back to top">↑</button>
+  <dialog id="studioDialog" aria-labelledby="studioTitle"></dialog>
 </body>
 </html>
