@@ -1,0 +1,8 @@
+#profileButton{color:#59f4ff;border-color:#319bae}
+#previewButton{margin:15px 0}
+#npxDialog{width:100vw;height:100dvh;max-height:none;max-width:none;padding:0;margin:0;border:0;background:#090914}
+#npxDialog iframe{border:0;display:block;width:100%;height:100%}
+body:has(#npxDialog[open]){overflow:hidden}
+@media(max-width:1230px){.header-inner{flex-wrap:wrap;gap:6px;padding:8px 0}.main-nav{order:3;width:100%;justify-content:space-around}.header-actions{gap:5px}}
+@media(max-width:720px){.main-nav{top:100%}.header-inner{justify-content:space-between}.header-actions{flex-wrap:wrap}.brand-name{display:none}}
+@media(max-width:430px){.header-actions{width:100%;justify-content:space-between}.brand-name{display:block}.header-inner{justify-content:center}.utility-trigger{padding:7px 5px}}

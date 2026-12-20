@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="bridge.css">
+  <script defer src="bridge.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +26,7 @@
         <a href="#cosmetics">Cosmetics</a><a href="#gems">Gems</a><a href="#coins">Coins</a>
       </nav>
       <div class="header-actions">
+        <button class="utility-trigger" id="profileButton" type="button">Account</button>
         <button class="utility-trigger" id="wishlistButton" type="button" aria-label="Open wishlist">♡ <span>Wishlist</span> <b id="wishlistCount">0</b></button>
         <button class="utility-trigger support-trigger" id="supportButton" type="button">Help</button>
         <button class="cart-trigger" id="cartButton" type="button" aria-label="Open shopping cart">
@@ -145,7 +148,7 @@
           <button class="checkout-button" type="submit">REVIEW ORDER <span>→</span></button>
           <p class="secure-note">This demo form does not submit personal information to a server.</p>
         </form>
-        <div class="checkout-panel"><h3>Order Summary</h3><div id="checkoutItems"></div><div class="total-line"><span>Total Amount</span><strong id="checkoutTotal">₹0</strong></div><div class="payment-note"><b>Payment Method</b><p>UPI / FamApp QR payment integration can be connected after a verified payment provider and secure server-side confirmation are configured.</p><span id="paymentStatus" role="status">Payment integration is not active.</span></div></div>
+        <div class="checkout-panel"><h3>Order Summary</h3><div id="checkoutItems"></div><div class="total-line"><span>Total Amount</span><strong id="checkoutTotal">₹0</strong></div><button class="checkout-button" type="button" id="previewButton">PREVIEW PAYMENT →</button><div class="payment-note"><b>Payment Method</b><p>UPI / FamApp QR payment integration can be connected after a verified payment provider and secure server-side confirmation are configured.</p><span id="paymentStatus" role="status">Payment integration is not active.</span></div></div>
       </div>
     </div>
   </section>
