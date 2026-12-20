@@ -41,6 +41,8 @@ html{scroll-padding-top:var(--shop-head,110px)}
 .npxBtn{border:1px solid #644ca2;color:#e9daff;background:#2c204d;border-radius:11px;font-family:inherit;font-weight:600;font-size:14px;min-height:44px;padding:8px 14px;cursor:pointer}
 .npxLink{background:none;color:#73e8ff;font-size:13px;border:none;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 #editCart{margin-left:auto}.helpCopy{border-top:1px solid #384058;padding-top:16px}
+#whatsappHelp{display:flex;align-items:center;justify-content:center;gap:9px;background:#54ed9c;color:#06291d;padding:12px 9px;border-radius:12px;font-weight:800;font-size:14px;overflow-wrap:anywhere;min-height:47px}
+#whatsappHelp:focus-visible{outline:3px solid white;outline-offset:4px}
 .helpCopy select{display:block;background:#131b33;color:white;width:100%;font-size:16px;border:1px solid #455076;padding:12px;border-radius:10px;margin:6px 0 10px}
 .helpCopy textarea{resize:vertical;min-height:108px;margin-bottom:8px}
 #shopInfo{width:min(92vw,490px);padding:24px;color:white;line-height:1.65;max-height:85dvh}
@@ -182,7 +184,7 @@ form.addEventListener('submit',e=>{
  openPage('payment.html?v=4#'+encodeURIComponent(JSON.stringify(summary)),'Payment preview');
 },true);
 
-// Support stays local. Copying never sends a message.
+// WhatsApp opens only when selected. Copying never sends a message.
 one('.support-card .support-note').outerHTML=`
 <details><summary>How do I test a coupon?</summary><p>Enter NPX10 at checkout and choose Apply. The preview total drops by 10%. Choose Remove to undo it.</p></details>
 <details><summary>What if a product has no price?</summary><p>Choose Edit cart and remove it. Checkout is available when every item has a price.</p></details>
@@ -191,16 +193,24 @@ one('.support-card .support-note').outerHTML=`
 <div class="helpCopy"><label for="helpTopic">Prepare a support message</label>
 <select id="helpTopic"><option>Checkout</option><option>Coupon</option><option>Profile</option><option>Payment preview</option><option>Cart</option></select>
 <label for="helpText">Message</label><textarea rows="4" id="helpText" maxlength="600"></textarea>
-<button id="copyHelp" class="npxBtn" type="button">Copy message</button>
-<p role="status" id="copyStatus">Copy only. Nothing is sent. Leave out personal details.</p></div>`;
+<a id="whatsappHelp" href="https://wa.me/919051782026" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17a9.6 9.6 0 1 1 3 3l-5 1 2-4Z"/><path d="M8 7q-2 2 2 6t6 3l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg>WhatsApp · +91 90517 82026 ↗</a><p>Opens WhatsApp with a draft. Review it before sending. Leave out private details.</p><button id="copyHelp" class="npxBtn" type="button">Copy message</button>
+<p role="status" id="copyStatus">Choose WhatsApp or copy your draft.</p></div>`;
 const topics=['I need help with checkout.','My coupon did not apply.','I need help with my local profile.','The payment preview is not opening.','My cart is not showing the items I selected.'];
 const message=id('helpText');
+const wa=id('whatsappHelp');
+function updateChat(){
+ const text=message.value.trim();
+ wa.href='https://wa.me/919051782026'+(text?'?text='+encodeURIComponent(text):'');
+}
+wa.onclick=updateChat;
 function draft(){
- message.value='Hi NPX, '+topics[id('helpTopic').selectedIndex]+' More details: ';
- id('copyStatus').textContent='Copy only. Nothing is sent. Leave out personal details.';
+ message.value='Hi NPX, '+topics[id('helpTopic').selectedIndex]+' ';
+ updateChat();
+ id('copyStatus').textContent='Choose WhatsApp or copy your draft.';
 }
 draft();
 id('helpTopic').onchange=draft;
+message.addEventListener('input',updateChat);
 id('copyHelp').onclick=async()=>{
  if(!message.value.trim()){id('copyStatus').textContent='Enter a message first.';return}
  try{await navigator.clipboard.writeText(message.value);id('copyStatus').textContent='Copied. No message was sent.'}
@@ -210,7 +220,7 @@ message.oninput=()=>id('copyStatus').textContent='Draft only · Not sent';
 
 const policies={
  terms:['Terms and Conditions','This NPX storefront is a demonstration. The catalogue, cart and checkout let you explore a sample purchase. No purchase agreement, order or delivery is created here.','Prices are displayed in INR. NPX10 is a preview coupon with no cash value. Use sample details only. Never enter a password, OTP or payment credential.'],
- privacy:['Privacy Policy','The shop stores the cart, wishlist and optional demo profile in this browser. The profile includes a display name, email and optional Game ID. Anyone using this browser may access them. Sign out or remove the demo profile on shared devices.','Checkout fields and the support draft stay on this page. The payment preview receives item names, quantities and prices in its local URL fragment. Copy message writes the draft to your clipboard only when selected.','GitHub Pages serves this site. Fonts may be requested from Google Fonts. These services receive normal web requests. Use Privacy Settings below in the footer to clear local shop data.'],
+ privacy:['Privacy Policy','The shop stores the cart, wishlist and optional demo profile in this browser. The profile includes a display name, email and optional Game ID. Anyone using this browser may access them. Sign out or remove the demo profile on shared devices.','Checkout fields stay on this page. Opening the WhatsApp link shares your draft with WhatsApp via the link. Send it only if you want the shop to receive it. The payment preview receives item names, quantities and prices in its local URL fragment. Copy message writes the draft to your clipboard only when selected.','GitHub Pages serves this site. Fonts may be requested from Google Fonts. These services receive normal web requests. Use Privacy Settings below in the footer to clear local shop data.'],
  refunds:['Refund Policy','This demo does not take money or deliver digital goods. Choosing Continue only previews a payment method. There is no completed payment to refund.','If you see an unexpected charge, check the merchant shown by your payment provider. Do not share a PIN, OTP or card number with anyone.'],
  'privacy-settings':['Privacy Settings','Your cart, wishlist and demo profile are saved on this browser when storage is available. Clearing them here also reloads the shop and discards unfinished drafts.']
 };
